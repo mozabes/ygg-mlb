@@ -1,17 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Button, Link, MoonIcon, Navbar, Stack, SunIcon, Text, useIsLinkActive } from '@mozabes/ygg-ui';
 import { easternDay, seasonFor, seasonLabel } from '@ygg-mlb/shared';
-import { applyTheme, isDark } from '../lib/theme';
+import { applyTheme, useIsDark } from '../lib/theme';
 import { formatLongDay } from '../lib/format';
 import { usePostseason } from '../lib/api';
 
 function ThemeButton() {
-  const [dark, setDark] = useState(isDark());
-  useEffect(() => {
-    const on = () => setDark(isDark());
-    window.addEventListener('ygg-mlb:theme', on);
-    return () => window.removeEventListener('ygg-mlb:theme', on);
-  }, []);
+  const dark = useIsDark();
   return (
     <Button className="icon-btn" onClick={() => applyTheme(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
       {dark ? <SunIcon /> : <MoonIcon />}
