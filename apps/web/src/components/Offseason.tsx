@@ -1,4 +1,4 @@
-import { Heading, Link, Text } from '@mozabes/ygg-ui';
+import { Link, RowList, Section, Stack, Text } from '@mozabes/ygg-ui';
 import { easternDay, seasonFor, seasonLabel } from '@ygg-mlb/shared';
 import { usePostseason } from '../lib/api';
 import { seriesLine, seriesOf } from '../pages/Postseason';
@@ -11,19 +11,20 @@ export function Offseason() {
   const ws = seriesOf(data?.games ?? []).find((s) => /world series/i.test(s.round));
   if (!ws) return null;
   return (
-    <section className="section">
-      <div className="neighbor-head">
-        <Heading level={2} className="disp h2">{seasonLabel(season)} World Series</Heading>
-        <Link href="/postseason" className="mono muted" style={{ fontSize: 13 }}>
-          The whole postseason →
-        </Link>
-      </div>
-      <Text className="mono lede accent" style={{ marginBottom: 24 }}>{seriesLine(ws)}</Text>
-      <div className="rows">
-        {ws.games.map((g, n) => (
-          <GameRow key={g.id} game={g} label={`Game ${n + 1}`} />
-        ))}
-      </div>
-    </section>
+    <Section title={`${seasonLabel(season)} World Series`} divider="heavy">
+      <Stack gap="large">
+        <Stack direction="row" justify="between" align="baseline" gap="medium" wrap>
+          <Text size="large" mono tone="accent">{seriesLine(ws)}</Text>
+          <Link href="/postseason" variant="muted">
+            <Text as="span" size="xSmall" mono tone="inherit">The whole postseason →</Text>
+          </Link>
+        </Stack>
+        <RowList>
+          {ws.games.map((g, n) => (
+            <GameRow key={g.id} game={g} label={`Game ${n + 1}`} />
+          ))}
+        </RowList>
+      </Stack>
+    </Section>
   );
 }

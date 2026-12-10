@@ -1,4 +1,4 @@
-import { Heading, Text } from '@mozabes/ygg-ui';
+import { EmptyState, Heading, PageHeader, RowList, Section, Stack, Text } from '@mozabes/ygg-ui';
 import { postseasonRound, seasonLabel, type Game } from '@ygg-mlb/shared';
 import { GameRow } from '../components/Games';
 import { usePostseason } from '../lib/api';
@@ -49,25 +49,30 @@ export function Postseason() {
   const { data, isPending } = usePostseason();
   const series = seriesOf(data?.games ?? []);
   return (
-    <>
-      <Heading level={1} className="disp h1">Postseason</Heading>
-      <Text className="mono muted lede">{data ? `${seasonLabel(data.season)} · every game is a national broadcast` : 'Loading…'}</Text>
-      {!isPending && series.length === 0 && <Text className="empty">No postseason games yet this season.</Text>}
+    <Stack gap="4xLarge">
+      <PageHeader
+        title="Postseason"
+        size="6xLarge"
+        subtitle={<Text as="span" size="small" mono tone="muted">{data ? `${seasonLabel(data.season)} · every game is a national broadcast` : 'Loading…'}</Text>}
+      />
+      {!isPending && series.length === 0 && <EmptyState title="No postseason games yet this season" />}
       {series.map((s, i) => (
-        <section key={`${s.round}-${s.teams.join('-')}`} className={i === 0 ? '' : 'section thin'} style={i === 0 ? undefined : { marginTop: 56 }}>
-          <div className="neighbor-head">
-            <Heading level={2} className="disp h2">{s.round}</Heading>
-            <Text as="span" className="mono muted" size="inherit">
-              {seriesLine(s)} · {formatShortDay(s.games[0]!.day)}–{formatShortDay(s.games[s.games.length - 1]!.day)}
-            </Text>
-          </div>
-          <div className="rows">
-            {s.games.map((g, n) => (
-              <GameRow key={g.id} game={g} label={`Game ${n + 1}`} />
-            ))}
-          </div>
-        </section>
+        <Section key={`${s.round}-${s.teams.join('-')}`} divider={i > 0} aria-label={s.round}>
+          <Stack gap="large">
+            <Stack direction="row" justify="between" align="baseline" gap="medium" wrap>
+              <Heading level={2} size="2xLarge">{s.round}</Heading>
+              <Text as="span" size="small" mono tone="muted">
+                {seriesLine(s)} · {formatShortDay(s.games[0]!.day)}–{formatShortDay(s.games[s.games.length - 1]!.day)}
+              </Text>
+            </Stack>
+            <RowList>
+              {s.games.map((g, n) => (
+                <GameRow key={g.id} game={g} label={`Game ${n + 1}`} />
+              ))}
+            </RowList>
+          </Stack>
+        </Section>
       ))}
-    </>
+    </Stack>
   );
 }

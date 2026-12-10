@@ -51,7 +51,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
   are roundups ("Highlights from ALL GAMES on 4/8") that name no game. Quota handling as in ygg-nba.
 - **Look:** the scorecard. `styles/theme.css` (tokens: cream card stock, navy ink, stitch red, grid
   blue, Roboto Slab / Libre Franklin / Courier Prime, square corners, double rules), light by
-  default; dark is a night game in outfield green. `styles/app.css` is ygg-nba's layout plus an MLB block.
+  default; dark is a night game in outfield green. Layout is ygg-ui (Stack, Grid, Row `detail`,
+  Section `divider="heavy"`, SimpleTable row markers); `styles/app.css` holds only the baseball-specific bits.
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's MLB logo CDN.
 
 ## Rules (carried over from ygg-nba)
