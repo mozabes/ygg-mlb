@@ -52,7 +52,7 @@ export function Day() {
     <Stack gap="4xLarge">
       <PageHeader
         title={<Text as="span" size="inherit" tone={quiet ? 'accent' : 'inherit'}>{quiet ? `No games ${isToday ? 'today' : formatLongDay(day)}` : dayTitle(day)}</Text>}
-        size="6xLarge"
+        size="5xLarge"
         subtitle={<Text as="span" size="small" mono tone="muted">{summary}</Text>}
         actions={
           <Stack as="nav" direction="row" gap="small" wrap aria-label="Days">
@@ -92,11 +92,8 @@ export function Day() {
         </Section>
       )}
 
-      {/* The offseason: last season's World Series and where the next games are. */}
-      {isToday && allQuiet && <Offseason />}
-
       {/* Only today gets yesterday's results and tomorrow's slate; other days stand alone. */}
-      {isToday && !allQuiet && (
+      {isToday && (
         <Section divider={!quiet} aria-label="Yesterday and tomorrow">
           <Grid minColumnWidth="30rem" gap="4xLarge">
             <Neighbor day={prev} title="Yesterday" games={before.data?.games ?? []} pending={before.isPending} />
@@ -104,6 +101,9 @@ export function Day() {
           </Grid>
         </Section>
       )}
+
+      {/* The offseason: last season's World Series and where the next games are. */}
+      {isToday && allQuiet && <Offseason />}
 
       {games.length > 0 && prefs.teams.length === 0 && (
         <Text tone="muted">

@@ -52,7 +52,7 @@ export function Postseason() {
     <Stack gap="4xLarge">
       <PageHeader
         title="Postseason"
-        size="6xLarge"
+        size="5xLarge"
         subtitle={<Text as="span" size="small" mono tone="muted">{data ? `${seasonLabel(data.season)} · every game is a national broadcast` : 'Loading…'}</Text>}
       />
       {!isPending && series.length === 0 && <EmptyState title="No postseason games yet this season" />}
