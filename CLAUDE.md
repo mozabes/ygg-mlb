@@ -32,7 +32,7 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
   `pass`), applied only when the game is neither local nor a national exclusive. Exclusives: FOX,
   NBC/Peacock, Apple TV, Netflix, ABC; every postseason game (`POSTSEASON_EXCLUSIVE`). FS1, TBS/truTV,
   ESPN, MLB Network are national but not exclusive. Locals: RSNs, MLB-run team streams ("Padres.TV",
-  "BravesVision"), over-the-air stations. "ERADM" (national, often) is still unknown. Unknown name
+  "BravesVision"), over-the-air stations. Radio listings ("ERADM") are dropped in `espn.ts`. Unknown name
   on a game page → add a rule, with a test.
 - **Standings:** ESPN `standings?level=3`, stored per day as JSON rows; ESPN's seed and clinch mark
   (z/y/x/e). Division view (GB from the leader) and Wild card view (three leaders, then the race,
@@ -44,9 +44,11 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
   from ESPN's notes ("ALDS - Game 1"), latest round first. In the offseason, Today shows last
   season's World Series and the next game day (the full sync saves ESPN's undated scoreboard,
   which in winter is the first spring-training slate).
-- **Highlights:** "Tigers vs. White Sox Game Highlights (8/15/26) | MLB Highlights", postseason
-  titles with the round in the middle. The pair is matched either way round; doubleheaders take
-  the first game. Quota handling as in ygg-nba.
+- **Highlights:** "Tigers vs. White Sox Game Highlights (8/15/26) | MLB Highlights", plus "Full Game
+  Highlights", "… Highlights from 3/29/26", "D-backs", postseason titles with the round in the middle,
+  and "Game 1/2" for doubleheaders (the later game is Game 2). The pair is matched either way round.
+  MLB's main channel posts a video for only about half the games (2026: 1,190 of 2,470); the rest
+  are roundups ("Highlights from ALL GAMES on 4/8") that name no game. Quota handling as in ygg-nba.
 - **Look:** the scorecard. `styles/theme.css` (tokens: cream card stock, navy ink, stitch red, grid
   blue, Roboto Slab / Libre Franklin / Courier Prime, square corners, double rules), light by
   default; dark is a night game in outfield green. `styles/app.css` is ygg-nba's layout plus an MLB block.

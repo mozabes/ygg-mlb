@@ -210,7 +210,9 @@ export const lastStandingsDay = (): string | null =>
 /** Attaches a matched YouTube upload to its game. Returns false when no stored game matches. */
 export function saveHighlight(m: HighlightMatch, u: { videoId: string; title: string; published: string }): boolean {
   // Titles don't reliably put the home team second, so the pair is matched either way round.
-  const g = db.prepare('SELECT id FROM games WHERE day = ? AND ((home = ? AND away = ?) OR (home = ? AND away = ?))').get(m.day, m.home, m.away, m.away, m.home) as Row | undefined;
+  // A doubleheader's "Game 2" is the later of the day's games between the pair.
+  const all = db.prepare('SELECT id FROM games WHERE day = ? AND ((home = ? AND away = ?) OR (home = ? AND away = ?)) ORDER BY start').all(m.day, m.home, m.away, m.away, m.home) as Row[];
+  const g = all[(m.game ?? 1) - 1] ?? all[0];
   if (!g) return false;
   db.prepare('INSERT OR REPLACE INTO highlights (game_id, kind, video_id, title, published) VALUES (?, ?, ?, ?, ?)').run(String(g.id), m.kind, u.videoId, u.title, u.published);
   return true;
