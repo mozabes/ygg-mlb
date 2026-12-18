@@ -3,7 +3,7 @@
 MLB games, and an answer to **"where do I watch ___ today?"** Follow teams and they come first;
 set your TV market and services and every game says how you can watch it. Standings (division and
 wild card), scores, R H E line scores, box scores, a Postseason page and MLB's YouTube highlights.
-Public, no accounts: prefs in `localStorage`. Will live at `mlb.mikeobrien.io` (server 4003, web dev
+Public, no accounts: prefs in `localStorage`. Will live at `ygg-mlb.mikeobrien.io` (server 4003, web dev
 5196; see `ygg-platform/ports.md`); not deployed. Scaffolded from ygg-nba (same architecture, same rules).
 
 ## Commands
