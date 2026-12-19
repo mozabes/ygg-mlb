@@ -143,9 +143,6 @@ export const league: UiLeague<Game, Standing, ServiceId> = {
     note: 'Six teams a league: three division winners and three wild cards. The top two seeds skip the best-of-three Wild Card Series. (H) is the home team in the next game.',
   },
   about: {
-    why: 'The short version: I wanted one place that answers “when is the game, and where can I watch it?”',
-    rant: 'The rant: regional networks folding into MLB-run team streams, MLB.TV blackouts, national exclusives on FOX, NBC, Peacock, Apple TV and Netflix, and listings posted the day of the game.',
-    does: 'Follow your teams, say where you live and what you pay for, and every game tells you how you can watch it.',
     sources:
       'Schedules, scores, standings and box scores come from ESPN’s public data; highlights are MLB’s own videos on YouTube. TV listings are whatever the schedule says, run through hand-written rules about who can see what. Nothing here is official.',
   },
