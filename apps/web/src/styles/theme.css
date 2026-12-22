@@ -1,4 +1,27 @@
-/* ygg-mlb's colours, as ygg-ui tokens. Fonts, shapes and spacing are ygg-sports' (ui/content.css). */
+/* ygg-mlb's look, as ygg-ui tokens. The scorecard: Roboto Slab, Libre Franklin and typewriter figures, square corners, double rules like a printed card.
+   The layout is ygg-sports' (ui/content.css). */
+
+:root {
+  --ygg-font-sans: 'Libre Franklin', system-ui, sans-serif;
+  --ygg-font-mono: 'Courier Prime', ui-monospace, monospace;
+  --ygg-font-display: 'Roboto Slab', Georgia, serif;
+  --ygg-heading-font-weight: 700;
+  --ygg-heading-letter-spacing: 0.01em;
+
+  --ygg-border-radius-small: 0;
+  --ygg-border-radius-medium: 0;
+  --ygg-border-radius-large: 0;
+  --ygg-border-radius-pill: 0;
+  --ygg-input-border-radius-small: 0;
+  --ygg-input-border-radius-medium: 0;
+  --ygg-input-border-radius-large: 0;
+  --ygg-button-border-radius: 0;
+  --ygg-card-border-radius: 0;
+
+  --ys-card-top: 5px double var(--ygg-text-strong);
+  --ygg-navbar-border: 5px double var(--ygg-text-strong);
+  --ygg-site-footer-border: 5px double var(--ygg-text-strong);
+}
 
 /* The scorecard: the default, also when no theme class is set. */
 :root,

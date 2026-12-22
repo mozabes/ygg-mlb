@@ -57,9 +57,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
   best-of-three Wild Card Series, then 5 and 7, the World Series. The offseason World Series
   panel on Today reads the same bracket.
 - **Look:** the scorecard: cream card stock, navy ink, stitch red, light by default; dark is a night game in
-  outfield green. Fonts (Barlow Condensed / Barlow / JetBrains Mono), rounded
-  cards, spacing and layout are the NFL's look, shared from ygg-sports (`ui/content.css`); `styles/theme.css`
-  is colours only.
+  outfield green. The scorecard: Roboto Slab, Libre Franklin and typewriter figures, square corners, double rules like a printed card. The card
+  layout is shared from ygg-sports (`ui/content.css`); `styles/theme.css` holds this league's fonts, corners, rules and colours.
   `styles/app.css` holds only the baseball-specific bits.
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's MLB logo CDN.
 
