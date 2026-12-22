@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Link, RowList, Section, Stack, Text } from '@mozabes/ygg-ui';
+import { Link, Section, Stack, Text } from '@mozabes/ygg-ui';
 import { buildBracket } from '@mozabes/ygg-sports';
-import { GameRow, useLeague, useNames, usePostseason } from '@mozabes/ygg-sports/ui';
+import { GameGrid, useLeague, useNames, usePostseason } from '@mozabes/ygg-sports/ui';
 import { easternDay, seasonFor, seasonLabel, type Game, type Standing } from '@ygg-mlb/shared';
 
 /** Shown on Today when there are no games anywhere near: how last season ended. */
@@ -16,7 +16,7 @@ export function Offseason() {
   const lead = a === b ? null : a > b ? ws.teams[0].team : ws.teams[1].team;
   const line = !lead ? `Tied ${a}–${b}` : `${shortName(lead)} ${ws.winner ? 'win' : 'lead'} ${Math.max(a, b)}–${Math.min(a, b)}`;
   return (
-    <Section title={`${seasonLabel(season)} World Series`} divider="heavy">
+    <Section title={`${seasonLabel(season)} World Series`}>
       <Stack gap="large">
         <Stack direction="row" justify="between" align="baseline" gap="medium" wrap>
           <Text size="large" mono tone="accent">{line}</Text>
@@ -24,11 +24,7 @@ export function Offseason() {
             <Text as="span" size="xSmall" mono tone="inherit">The whole postseason →</Text>
           </Link>
         </Stack>
-        <RowList>
-          {ws.games.map((g, n) => (
-            <GameRow key={g.id} game={g} label={`Game ${n + 1}`} />
-          ))}
-        </RowList>
+        <GameGrid games={ws.games} label={(_, n) => `Game ${n + 1}`} />
       </Stack>
     </Section>
   );

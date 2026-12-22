@@ -1,8 +1,10 @@
-import '@fontsource/roboto-slab/700.css';
-import '@fontsource/libre-franklin/400.css';
-import '@fontsource/libre-franklin/600.css';
-import '@fontsource/courier-prime/400.css';
-import '@fontsource/courier-prime/700.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
 import '@mozabes/ygg-ui/styles';
 import '@mozabes/ygg-sports/ui/layout.css';
 import '@mozabes/ygg-sports/ui/content.css';

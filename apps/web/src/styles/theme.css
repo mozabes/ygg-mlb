@@ -1,50 +1,4 @@
-/* ygg-mlb's ygg-ui theme: the scorecard. Cream card stock, navy ink, stitch red for the accent and
-   the card's grid blue for the thin rules; Roboto Slab headlines, Libre Franklin text, Courier Prime
-   numbers (pencilled in). Square corners. Light is the default; dark is a night game, outfield green.
-   This file only overrides --ygg-* tokens; every colour on the site comes from here.
-   Loaded after @mozabes/ygg-ui/styles. */
-
-:root {
-  --ygg-link-color: currentColor;
-  --ygg-link-hover-color: var(--ygg-text-accent);
-  --ygg-navbar-border: 2px solid var(--ygg-color-blue-500);
-  --ygg-navbar-link-color: var(--ygg-text-strong);
-  --ygg-navbar-link-hover-color: var(--ygg-text-strong);
-  --ygg-navbar-active-color: var(--ygg-text-accent);
-  --ygg-site-footer-border: 5px double var(--ygg-text-strong);
-  --ygg-site-footer-padding-block: 20px 0;
-  --ygg-site-footer-fine-color: var(--ygg-text-strong);
-  --ygg-site-footer-fine-size: 13px;
-  --ygg-font-sans: 'Libre Franklin', system-ui, sans-serif;
-  --ygg-font-mono: 'Courier Prime', ui-monospace, monospace;
-  --ygg-font-display: 'Roboto Slab', Georgia, serif;
-
-  /* square, printed */
-  --ygg-border-radius-small: 0;
-  --ygg-border-radius-medium: 0;
-  --ygg-border-radius-large: 0;
-  --ygg-input-border-radius-small: 0;
-  --ygg-input-border-radius-medium: 0;
-  --ygg-input-border-radius-large: 0;
-  --ygg-button-border-radius: 0;
-  --ygg-card-border-radius: 0;
-  --ygg-card-shadow: none;
-  --ygg-button-font-weight: var(--ygg-font-weight-semibold);
-  --ygg-container-max: 77.5rem;
-  --ygg-row-padding: 1.125rem 0.75rem;
-
-  /* Headlines in capitals, like a sports page (Roboto Slab). */
-  --ygg-heading-font-weight: 700;
-  --ygg-heading-text-transform: uppercase;
-  --ygg-heading-letter-spacing: 0.01em;
-  /* Heavy rules open a section, thin ones a band inside it. */
-  --ygg-section-divider-heavy: 6px solid var(--ygg-text-strong);
-  --ygg-section-divider: 2px solid var(--ygg-color-blue-500);
-  --ygg-section-divider-space: 28px;
-  --ygg-section-space: 0; /* pages are Stacks; their gap spaces the sections */
-  --ygg-table-header-text-transform: uppercase;
-  --ygg-table-header-letter-spacing: 0.08em;
-}
+/* ygg-mlb's colours, as ygg-ui tokens. Fonts, shapes and spacing are ygg-sports' (ui/content.css). */
 
 /* The scorecard: the default, also when no theme class is set. */
 :root,
@@ -59,12 +13,11 @@
   --ygg-surface-base-color: #f6f1e4;
   --ygg-surface-raised-color: #ede6d3;
   --ygg-surface-raised-color-hover: #e4dcc5;
-  --ygg-surface-border-soft-color: #ddd4bd;
-  --ygg-panel-background-color: #f6f1e4;
+  --ygg-surface-border-soft-color: #e3dbc6;
+  --ygg-panel-background-color: #fffcf4;
   --ygg-panel-border-color: #c4b99c;
   --ygg-card-border-color: #c4b99c;
   --ygg-input-border-color: #c4b99c;
-  --ygg-color-blue-500: #3a6ea5;
   --ygg-color-primary-50: color-mix(in oklch, #b8202b 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #b8202b 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #b8202b 32%, white);
@@ -92,14 +45,13 @@
   --ygg-text-faint: #8b968a;
   --ygg-text-accent: #ff6a5c;
   --ygg-surface-base-color: #0d1a14;
-  --ygg-surface-raised-color: #14251c;
-  --ygg-surface-raised-color-hover: #1a3024;
-  --ygg-surface-border-soft-color: #1d3326;
-  --ygg-panel-background-color: #0d1a14;
+  --ygg-surface-raised-color: #1a3024;
+  --ygg-surface-raised-color-hover: #213b2d;
+  --ygg-surface-border-soft-color: #22392b;
+  --ygg-panel-background-color: #13241b;
   --ygg-panel-border-color: #2e4a38;
   --ygg-card-border-color: #2e4a38;
   --ygg-input-border-color: #2e4a38;
-  --ygg-color-blue-500: #7fa8d6;
   --ygg-color-primary-50: color-mix(in oklch, #ff6a5c 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ff6a5c 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ff6a5c 32%, white);
@@ -126,14 +78,13 @@
   --ygg-text-faint: #8b968a;
   --ygg-text-accent: #ff6a5c;
   --ygg-surface-base-color: #0d1a14;
-  --ygg-surface-raised-color: #14251c;
-  --ygg-surface-raised-color-hover: #1a3024;
-  --ygg-surface-border-soft-color: #1d3326;
-  --ygg-panel-background-color: #0d1a14;
+  --ygg-surface-raised-color: #1a3024;
+  --ygg-surface-raised-color-hover: #213b2d;
+  --ygg-surface-border-soft-color: #22392b;
+  --ygg-panel-background-color: #13241b;
   --ygg-panel-border-color: #2e4a38;
   --ygg-card-border-color: #2e4a38;
   --ygg-input-border-color: #2e4a38;
-  --ygg-color-blue-500: #7fa8d6;
   --ygg-color-primary-50: color-mix(in oklch, #ff6a5c 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ff6a5c 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ff6a5c 32%, white);

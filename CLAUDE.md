@@ -56,11 +56,11 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
 - **Postseason** (`/postseason`): the shared bracket: AL/NL, the top two seeds skip the
   best-of-three Wild Card Series, then 5 and 7, the World Series. The offseason World Series
   panel on Today reads the same bracket.
-- **Look:** the scorecard. `styles/theme.css` (tokens: cream card stock, navy ink, stitch red, grid
-  blue, Roboto Slab / Libre Franklin / Courier Prime, square corners, double rules), light by
-  default; dark is a night game in outfield green. Layout is ygg-ui (Stack, Grid, Row `detail`,
-  Section `divider="heavy"`, SimpleTable row markers); the shell, masthead, day buttons and shared rules come from ygg-sports (`/ui`); `styles/app.css`
-  holds only the baseball-specific bits.
+- **Look:** the scorecard: cream card stock, navy ink, stitch red, light by default; dark is a night game in
+  outfield green. Fonts (Barlow Condensed / Barlow / JetBrains Mono), rounded
+  cards, spacing and layout are the NFL's look, shared from ygg-sports (`ui/content.css`); `styles/theme.css`
+  is colours only.
+  `styles/app.css` holds only the baseball-specific bits.
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's MLB logo CDN.
 
 ## Rules (carried over from ygg-nba)
