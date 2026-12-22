@@ -95,7 +95,6 @@ export const league: UiLeague<Game, Standing, ServiceId> = {
     ],
     sections: (rows, view) => LEAGUES.map((l) => leagueSection(rows, l.id, l.name, view)),
     teamLabel: 'name',
-    teamHeading: 'Team',
     badge: (s) => (s.clincher && s.clincher !== 'e' ? <Clinch c={s.clincher} /> : null),
     columns: [
       { label: 'W', value: (s) => s.wins },
