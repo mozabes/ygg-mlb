@@ -56,8 +56,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <opening 
 - **Postseason** (`/postseason`): the shared bracket: AL/NL, the top two seeds skip the
   best-of-three Wild Card Series, then 5 and 7, the World Series. The offseason World Series
   panel on Today reads the same bracket.
-- **Look:** the scorecard: cream card stock, navy ink, stitch red, light by default; dark is a night game in
-  outfield green. The scorecard: Roboto Slab, Libre Franklin and typewriter figures, square corners, double rules like a printed card. The card
+- **Look:** the scorecard: tan page and cards (one color, set apart by borders), navy ink, stitch red, light by default; dark is a
+  dark cold steel with blue highlights instead of red. The scorecard: Roboto Slab, Libre Franklin and typewriter figures, square corners, double rules like a printed card. The card
   layout is shared from ygg-sports (`ui/content.css`); `styles/theme.css` holds this league's fonts, corners, rules and colours.
   `styles/app.css` holds only the baseball-specific bits.
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's MLB logo CDN.
